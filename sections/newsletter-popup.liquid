@@ -1,0 +1,188 @@
+{% comment %} ── NEWSLETTER POPUP — static section, rendered in layout/theme.liquid ── {% endcomment %}
+
+{%- if section.settings.enabled -%}
+<div class="popup-overlay" id="popup-overlay" aria-modal="true" role="dialog" aria-label="Offre spéciale">
+  <div class="popup-modal">
+
+    <button class="popup-close" id="popup-close" aria-label="Fermer">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+
+    <!-- Left: image or gradient -->
+    <div class="popup-image">
+      {%- if section.settings.image != blank -%}
+        <img src="{{ section.settings.image | image_url: width: 600 }}" alt="{{ shop.name }}" loading="lazy" />
+      {%- else -%}
+        <div class="popup-gradient" style="background:{{ section.settings.bg_gradient }}">
+          <div class="popup-img-overlay">
+            <p class="popup-img-tag">{{ section.settings.image_tag }}</p>
+            <p class="popup-img-sub">{{ section.settings.image_sub }}</p>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Right: form -->
+    <div class="popup-content">
+      <p class="popup-eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="popup-discount">{{ section.settings.discount }}</h2>
+      <p class="popup-sub">{{ section.settings.subtitle }}</p>
+
+      {%- form 'customer', id: 'popup-newsletter-form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter,popup" />
+        <div class="popup-form">
+          <input
+            type="email"
+            name="contact[email]"
+            placeholder="{{ section.settings.placeholder }}"
+            required
+            aria-label="Adresse email"
+          />
+          <button type="submit" class="btn btn-popup">{{ section.settings.cta }}</button>
+        </div>
+        {%- if form.posted_successfully? -%}
+          <p class="popup-success">🎉 {{ section.settings.success_msg }}</p>
+        {%- endif -%}
+      {%- endform -%}
+
+      <button class="popup-no-thanks" id="popup-no-thanks">{{ section.settings.no_thanks }}</button>
+      <p class="popup-legal">{{ section.settings.legal }}</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  var overlay  = document.getElementById('popup-overlay');
+  var closeBtn = document.getElementById('popup-close');
+  var noThanks = document.getElementById('popup-no-thanks');
+  if (!overlay) return;
+
+  var delay = {{ section.settings.delay | times: 1000 }};
+  var seen  = sessionStorage.getItem('nanous_popup_seen');
+  if (!seen) setTimeout(function () { overlay.classList.add('visible'); }, delay);
+
+  function closePopup() {
+    overlay.classList.remove('visible');
+    sessionStorage.setItem('nanous_popup_seen', '1');
+  }
+
+  if (closeBtn) closeBtn.addEventListener('click', closePopup);
+  if (noThanks) noThanks.addEventListener('click', closePopup);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) closePopup(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePopup(); });
+})();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Popup Newsletter",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Activation"
+    },
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Activer le popup",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "delay",
+      "min": 1,
+      "max": 15,
+      "step": 1,
+      "unit": "s",
+      "label": "Délai avant apparition",
+      "default": 3
+    },
+    {
+      "type": "header",
+      "content": "Image gauche"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image (laissez vide pour utiliser le gradient)"
+    },
+    {
+      "type": "text",
+      "id": "bg_gradient",
+      "label": "Gradient CSS (si pas d'image)",
+      "default": "linear-gradient(135deg,#0f3d4a 0%,#1a9490 50%,#2d9ccd 100%)"
+    },
+    {
+      "type": "text",
+      "id": "image_tag",
+      "label": "Texte tag sur l'image",
+      "default": "🌸 Offre exclusive"
+    },
+    {
+      "type": "text",
+      "id": "image_sub",
+      "label": "Sous-texte sur l'image",
+      "default": "Réservé aux nouveaux abonnés"
+    },
+    {
+      "type": "header",
+      "content": "Texte du popup"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Texte au-dessus du titre",
+      "default": "Bienvenue chez Nanou's House 🏠"
+    },
+    {
+      "type": "text",
+      "id": "discount",
+      "label": "Titre / Code promo",
+      "default": "-10%"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Sous-titre",
+      "default": "sur votre première commande. Inscrivez-vous pour recevoir votre code de réduction."
+    },
+    {
+      "type": "header",
+      "content": "Formulaire"
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Placeholder email",
+      "default": "votre@email.com"
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Texte du bouton",
+      "default": "Obtenir mon code –10%"
+    },
+    {
+      "type": "text",
+      "id": "success_msg",
+      "label": "Message de succès",
+      "default": "Votre code de réduction a été envoyé !"
+    },
+    {
+      "type": "text",
+      "id": "no_thanks",
+      "label": "Lien \"Non merci\"",
+      "default": "Non merci, je préfère payer plein tarif"
+    },
+    {
+      "type": "text",
+      "id": "legal",
+      "label": "Texte légal",
+      "default": "En vous inscrivant, vous acceptez de recevoir des emails promotionnels. Vous pouvez vous désinscrire à tout moment."
+    }
+  ]
+}
+{% endschema %}

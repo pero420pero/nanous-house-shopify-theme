@@ -26,7 +26,7 @@
 </head>
 <body>
 
-  {%- render 'newsletter-popup' -%}
+  {%- section 'newsletter-popup' -%}
   {%- section 'announcement-bar' -%}
   {%- section 'header' -%}
 
@@ -36,9 +36,7 @@
 
   {%- section 'footer' -%}
 
-  {%- if settings.whatsapp_number != blank -%}
-    {%- render 'whatsapp-button' -%}
-  {%- endif -%}
+  {%- render 'whatsapp-button' -%}
 
   <script src="{{ 'theme.js' | asset_url }}" defer></script>
 </body>
