@@ -22,7 +22,7 @@
                       {{ block.settings.image | image_url: width: 1920 }} 1920w"
               sizes="100vw"
               alt="{{ block.settings.image.alt | escape }}"
-              loading="{{ forloop.first | iif: 'eager', 'lazy' }}"
+              {%- if forloop.first -%}loading="eager"{%- else -%}loading="lazy"{%- endif -%}
             />
             <div class="hero-overlay" style="background:{{ block.settings.overlay_color | default: '#000000' }};opacity:{{ overlay_opacity }};"></div>
           </div>
@@ -65,7 +65,7 @@
                       {{ block.settings.image | image_url: width: 900 }} 900w"
               sizes="50vw"
               alt="{{ block.settings.image.alt | escape }}"
-              loading="{{ forloop.first | iif: 'eager', 'lazy' }}"
+              {%- if forloop.first -%}loading="eager"{%- else -%}loading="lazy"{%- endif -%}
             />
           </div>
         {%- endif -%}
