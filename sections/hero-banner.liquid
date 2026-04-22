@@ -1,16 +1,45 @@
-{% comment %} ── HERO BANNER — full-width grid, 3 configurable slides ── {% endcomment %}
+{% comment %} ── HERO BANNER — full-screen or split, per-slide image ── {% endcomment %}
 
-<section class="hero" id="hero-slider-{{ section.id }}">
+{%- assign hero_height = section.settings.height | default: '80vh' -%}
+
+<section class="hero hero-section" id="hero-slider-{{ section.id }}" style="--hero-h:{{ hero_height }}">
 
   {%- for block in section.blocks -%}
     {%- if block.type == 'slide' -%}
-      <div class="hero-slide {% if forloop.first %}active{% endif %}" style="background: {{ block.settings.bg_gradient }};" {{ block.shopify_attributes }}>
+      {%- assign slide_style = block.settings.slide_style | default: section.settings.default_style -%}
+      {%- assign overlay_opacity = block.settings.overlay_opacity | default: 40 | times: 0.01 -%}
+
+      <div class="hero-slide hero-slide--{{ slide_style }} {% if forloop.first %}active{% endif %}"
+           {{ block.shopify_attributes }}>
+
+        {%- comment %} Background image (used in fullscreen mode) {%- endcomment %}
+        {%- if block.settings.image != blank -%}
+          <div class="hero-bg-img" aria-hidden="true">
+            <img
+              src="{{ block.settings.image | image_url: width: 1920 }}"
+              srcset="{{ block.settings.image | image_url: width: 768 }} 768w,
+                      {{ block.settings.image | image_url: width: 1200 }} 1200w,
+                      {{ block.settings.image | image_url: width: 1920 }} 1920w"
+              sizes="100vw"
+              alt="{{ block.settings.image.alt | escape }}"
+              loading="{{ forloop.first | iif: 'eager', 'lazy' }}"
+            />
+            <div class="hero-overlay" style="background:{{ block.settings.overlay_color | default: '#000000' }};opacity:{{ overlay_opacity }};"></div>
+          </div>
+        {%- else -%}
+          {%- comment %} Fallback gradient background {%- endcomment %}
+          <div class="hero-bg-gradient" style="background:{{ block.settings.bg_gradient | default: 'linear-gradient(120deg,#0f3d4a 0%,#1a5c6e 45%,#2d9ccd 100%)' }}" aria-hidden="true"></div>
+        {%- endif -%}
+
+        {%- comment %} Text content — always on top {%- endcomment %}
         <div class="hero-text-wrap">
           {%- if block.settings.tag != blank -%}
             <span class="hero-tag">{{ block.settings.tag }}</span>
           {%- endif -%}
-          <h1>{{ block.settings.heading }}</h1>
-          <p>{{ block.settings.subheading }}</p>
+          <h1 class="hero-heading">{{ block.settings.heading }}</h1>
+          {%- if block.settings.subheading != blank -%}
+            <p class="hero-sub">{{ block.settings.subheading }}</p>
+          {%- endif -%}
           <div class="hero-ctas">
             {%- if block.settings.button_label != blank -%}
               <a href="{{ block.settings.button_url }}" class="btn btn-primary">{{ block.settings.button_label }}</a>
@@ -25,8 +54,10 @@
             {%- if section.settings.badge3 != blank -%}<span>✓ {{ section.settings.badge3 }}</span>{%- endif -%}
           </div>
         </div>
-        <div class="hero-image-wrap">
-          {%- if block.settings.image != blank -%}
+
+        {%- comment %} Right-side image (split mode only) {%- endcomment %}
+        {%- if slide_style == 'split' and block.settings.image != blank -%}
+          <div class="hero-image-wrap">
             <img
               src="{{ block.settings.image | image_url: width: 900 }}"
               srcset="{{ block.settings.image | image_url: width: 480 }} 480w,
@@ -36,17 +67,20 @@
               alt="{{ block.settings.image.alt | escape }}"
               loading="{{ forloop.first | iif: 'eager', 'lazy' }}"
             />
-          {%- endif -%}
-        </div>
+          </div>
+        {%- endif -%}
+
       </div>
     {%- endif -%}
   {%- endfor -%}
 
   {%- if section.blocks.size > 1 -%}
     <div class="hero-dots" id="hero-dots-{{ section.id }}">
+      {%- assign slide_count = 0 -%}
       {%- for block in section.blocks -%}
         {%- if block.type == 'slide' -%}
-          <span class="dot {% if forloop.first %}active{% endif %}" data-slide="{{ forloop.index0 }}"></span>
+          <span class="dot {% if slide_count == 0 %}active{% endif %}" data-slide="{{ slide_count }}"></span>
+          {%- assign slide_count = slide_count | plus: 1 -%}
         {%- endif -%}
       {%- endfor -%}
     </div>
@@ -63,7 +97,7 @@
   var slides = section.querySelectorAll('.hero-slide');
   var dots   = section.querySelectorAll('.dot');
   var prev   = section.querySelector('.hero-prev');
-  var next   = section.querySelector('.hero-next');
+  var next_  = section.querySelector('.hero-next');
   if (slides.length < 2) return;
   var current = 0, timer;
 
@@ -75,11 +109,11 @@
     if (dots[current]) dots[current].classList.add('active');
   }
 
-  dots.forEach(function(d, i) { d.addEventListener('click', function() { clearInterval(timer); goTo(i); startAuto(); }); });
-  if (prev) prev.addEventListener('click', function() { clearInterval(timer); goTo(current - 1); startAuto(); });
-  if (next) next.addEventListener('click', function() { clearInterval(timer); goTo(current + 1); startAuto(); });
+  dots.forEach(function(d, i) { d.addEventListener('click', function(){ clearInterval(timer); goTo(i); startAuto(); }); });
+  if (prev) prev.addEventListener('click', function(){ clearInterval(timer); goTo(current - 1); startAuto(); });
+  if (next_) next_.addEventListener('click', function(){ clearInterval(timer); goTo(current + 1); startAuto(); });
 
-  function startAuto() { timer = setInterval(function() { goTo(current + 1); }, 5000); }
+  function startAuto() { timer = setInterval(function(){ goTo(current + 1); }, {{ section.settings.autoplay_speed | default: 5000 }}); }
   startAuto();
 })();
 </script>
@@ -89,31 +123,174 @@
   "name": "Bannière héro",
   "tag": "div",
   "settings": [
-    { "type": "text", "id": "badge1", "label": "Badge réassurance 1", "default": "Paiement à la livraison" },
-    { "type": "text", "id": "badge2", "label": "Badge réassurance 2", "default": "Livraison 24–48h" },
-    { "type": "text", "id": "badge3", "label": "Badge réassurance 3", "default": "+10 000 mamans satisfaites" }
+    {
+      "type": "header",
+      "content": "Affichage global"
+    },
+    {
+      "type": "select",
+      "id": "default_style",
+      "label": "Style par défaut des slides",
+      "options": [
+        { "value": "fullscreen", "label": "Plein écran (image en fond + overlay)" },
+        { "value": "split",      "label": "Split (texte gauche, image droite)" }
+      ],
+      "default": "fullscreen"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Hauteur du hero",
+      "options": [
+        { "value": "60vh",  "label": "Petite (60vh)" },
+        { "value": "70vh",  "label": "Moyenne (70vh)" },
+        { "value": "80vh",  "label": "Grande (80vh)" },
+        { "value": "90vh",  "label": "Très grande (90vh)" },
+        { "value": "100vh", "label": "Plein écran (100vh)" }
+      ],
+      "default": "80vh"
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 2000,
+      "max": 10000,
+      "step": 500,
+      "unit": "ms",
+      "label": "Vitesse du défilement automatique",
+      "default": 5000
+    },
+    {
+      "type": "header",
+      "content": "Badges de réassurance"
+    },
+    { "type": "text", "id": "badge1", "label": "Badge 1", "default": "Paiement à la livraison" },
+    { "type": "text", "id": "badge2", "label": "Badge 2", "default": "Livraison 24–48h" },
+    { "type": "text", "id": "badge3", "label": "Badge 3", "default": "+10 000 mamans satisfaites" }
   ],
   "blocks": [
     {
       "type": "slide",
       "name": "Slide",
       "settings": [
-        { "type": "text",         "id": "tag",          "label": "Étiquette (ex: 🌸 Nouveautés)", "default": "🌸 Nouvelles collections 2025" },
-        { "type": "text",         "id": "heading",      "label": "Titre",      "default": "Tout ce dont bébé a besoin" },
-        { "type": "textarea",     "id": "subheading",   "label": "Sous-titre", "default": "Couches, vêtements, soins — livrés à votre domicile en 24–48h." },
-        { "type": "text",         "id": "button_label", "label": "Bouton 1",   "default": "Découvrir la boutique" },
-        { "type": "url",          "id": "button_url",   "label": "Lien bouton 1" },
-        { "type": "text",         "id": "button2_label","label": "Bouton 2 (optionnel)" },
-        { "type": "url",          "id": "button2_url",  "label": "Lien bouton 2" },
-        { "type": "image_picker", "id": "image",        "label": "Image (côté droit)" },
-        { "type": "text",         "id": "bg_gradient",  "label": "Couleur fond CSS", "default": "linear-gradient(120deg,#0f3d4a 0%,#1a5c6e 45%,#2d9ccd 100%)" }
+        {
+          "type": "header",
+          "content": "Image & fond"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo du slide (recommandé : 1920×900px)"
+        },
+        {
+          "type": "select",
+          "id": "slide_style",
+          "label": "Style de ce slide",
+          "options": [
+            { "value": "fullscreen", "label": "Plein écran (photo en fond)" },
+            { "value": "split",      "label": "Split (photo à droite)" }
+          ],
+          "info": "Laissez vide pour utiliser le style global"
+        },
+        {
+          "type": "color",
+          "id": "overlay_color",
+          "label": "Couleur de l'overlay",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "min": 0,
+          "max": 80,
+          "step": 5,
+          "unit": "%",
+          "label": "Opacité de l'overlay (0 = transparent)",
+          "default": 35
+        },
+        {
+          "type": "text",
+          "id": "bg_gradient",
+          "label": "Couleur de fond CSS (si pas d'image)",
+          "default": "linear-gradient(120deg,#0f3d4a 0%,#1a5c6e 45%,#2d9ccd 100%)"
+        },
+        {
+          "type": "header",
+          "content": "Texte"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Étiquette au-dessus du titre",
+          "default": "🌸 Nouvelles collections 2025"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Titre principal",
+          "default": "Tout ce dont bébé a besoin"
+        },
+        {
+          "type": "textarea",
+          "id": "subheading",
+          "label": "Sous-titre",
+          "default": "Couches, vêtements, soins — livrés à votre domicile en 24–48h."
+        },
+        {
+          "type": "select",
+          "id": "text_align",
+          "label": "Alignement du texte",
+          "options": [
+            { "value": "left",   "label": "Gauche" },
+            { "value": "center", "label": "Centré" }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "header",
+          "content": "Boutons"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Bouton principal",
+          "default": "Découvrir la boutique"
+        },
+        {
+          "type": "url",
+          "id": "button_url",
+          "label": "Lien bouton principal"
+        },
+        {
+          "type": "text",
+          "id": "button2_label",
+          "label": "Bouton secondaire (optionnel)"
+        },
+        {
+          "type": "url",
+          "id": "button2_url",
+          "label": "Lien bouton secondaire"
+        }
       ]
     }
   ],
-  "max_blocks": 5,
-  "presets": [{
-    "name": "Bannière héro",
-    "blocks": [{ "type": "slide" }]
-  }]
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Bannière héro",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "heading": "Tout ce dont bébé a besoin",
+            "subheading": "Couches, vêtements, soins — livrés en 24–48h partout au Maroc.",
+            "button_label": "Découvrir la boutique",
+            "slide_style": "fullscreen",
+            "overlay_opacity": 35
+          }
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}
