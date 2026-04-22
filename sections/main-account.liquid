@@ -1,0 +1,94 @@
+{% comment %} ── CUSTOMER ACCOUNT SECTION ── {% endcomment %}
+
+<div class="container" style="padding:40px 0 80px;min-height:60vh">
+
+  <nav style="font-size:.82rem;color:var(--muted);margin-bottom:28px">
+    <a href="{{ routes.root_url }}" style="color:var(--muted);text-decoration:none">Accueil</a> /
+    <span style="color:var(--text);font-weight:600">Mon compte</span>
+  </nav>
+
+  <div style="display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap">
+
+    <!-- Sidebar -->
+    <aside style="flex:0 0 240px;background:#f8fafc;border-radius:16px;padding:24px;border:1.5px solid var(--border)">
+      <div style="text-align:center;margin-bottom:20px">
+        <div style="width:56px;height:56px;border-radius:50%;background:var(--teal);color:white;display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;margin:0 auto 10px">
+          {{ customer.first_name | slice: 0 | upcase }}
+        </div>
+        <p style="font-weight:700;margin:0 0 2px">{{ customer.name }}</p>
+        <p style="font-size:.8rem;color:var(--muted);margin:0">{{ customer.email }}</p>
+      </div>
+      <nav>
+        <a href="{{ routes.account_url }}" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;background:var(--teal);color:white;text-decoration:none;font-size:.88rem;font-weight:600;margin-bottom:4px">
+          📦 Mes commandes
+        </a>
+        <a href="{{ routes.account_addresses_url }}" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;text-decoration:none;font-size:.88rem;color:var(--text);margin-bottom:4px">
+          📍 Mes adresses
+        </a>
+        <a href="{{ routes.account_logout_url }}" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;text-decoration:none;font-size:.88rem;color:#ef4444;margin-top:8px">
+          Déconnexion
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main content -->
+    <main style="flex:1;min-width:0">
+      <h1 style="font-size:1.4rem;font-weight:800;margin:0 0 24px">Mes commandes</h1>
+
+      {%- if customer.orders.size > 0 -%}
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:.88rem">
+            <thead>
+              <tr style="border-bottom:2px solid var(--border)">
+                <th style="text-align:left;padding:12px 16px;font-weight:600;color:var(--muted)">Commande</th>
+                <th style="text-align:left;padding:12px 16px;font-weight:600;color:var(--muted)">Date</th>
+                <th style="text-align:left;padding:12px 16px;font-weight:600;color:var(--muted)">Statut</th>
+                <th style="text-align:right;padding:12px 16px;font-weight:600;color:var(--muted)">Total</th>
+                <th style="padding:12px 16px"></th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for order in customer.orders -%}
+                <tr style="border-bottom:1.5px solid var(--border)">
+                  <td style="padding:14px 16px;font-weight:600">#{{ order.order_number }}</td>
+                  <td style="padding:14px 16px;color:var(--muted)">{{ order.created_at | date: "%d/%m/%Y" }}</td>
+                  <td style="padding:14px 16px">
+                    <span style="padding:3px 10px;border-radius:20px;font-size:.75rem;font-weight:600;background:
+                      {%- if order.financial_status == 'paid' -%}#d1fae5;color:#065f46
+                      {%- elsif order.financial_status == 'pending' -%}#fef3c7;color:#92400e
+                      {%- else -%}#f3f4f6;color:#6b7280{%- endif -%}">
+                      {%- case order.financial_status -%}
+                        {%- when 'paid' -%}Payé
+                        {%- when 'pending' -%}En attente
+                        {%- when 'refunded' -%}Remboursé
+                        {%- else -%}{{ order.financial_status }}
+                      {%- endcase -%}
+                    </span>
+                  </td>
+                  <td style="padding:14px 16px;text-align:right;font-weight:700">{{ order.total_price | money }}</td>
+                  <td style="padding:14px 16px">
+                    <a href="{{ order.customer_url }}" style="color:var(--teal);font-size:.82rem;font-weight:600;text-decoration:none">Détails →</a>
+                  </td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+      {%- else -%}
+        <div style="text-align:center;padding:48px 20px;background:#f8fafc;border-radius:16px;border:1.5px dashed var(--border)">
+          <div style="font-size:3rem;margin-bottom:16px">📦</div>
+          <h3 style="font-weight:700;margin:0 0 8px">Aucune commande pour l'instant</h3>
+          <p style="color:var(--muted);margin:0 0 20px;font-size:.9rem">Commencez votre shopping et vos commandes apparaîtront ici.</p>
+          <a href="{{ routes.all_products_collection_url }}" class="btn btn-teal">Découvrir nos produits</a>
+        </div>
+      {%- endif -%}
+    </main>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Mon compte",
+  "settings": []
+}
+{% endschema %}

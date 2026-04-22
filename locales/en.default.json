@@ -1,0 +1,21 @@
+{
+  "general": {
+    "search": "Search",
+    "close": "Close",
+    "cart": "Cart",
+    "account": "Account",
+    "wishlist": "Wishlist"
+  },
+  "products": {
+    "add_to_cart": "Add to cart",
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable",
+    "on_sale": "Sale"
+  },
+  "cart": {
+    "title": "Your cart",
+    "empty": "Your cart is empty",
+    "checkout": "Checkout",
+    "continue_shopping": "Continue shopping"
+  }
+}

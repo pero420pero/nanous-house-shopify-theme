@@ -1,0 +1,111 @@
+{% comment %} ── TESTIMONIALS / AVIS CLIENTS ── {% endcomment %}
+
+<section class="testimonials">
+  <div class="container">
+    <div class="section-header centered">
+      <h2>{{ section.settings.heading }}</h2>
+      {%- if section.settings.subheading != blank -%}
+        <p>{{ section.settings.subheading }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="testimonials-grid">
+      {%- for block in section.blocks -%}
+        <div class="testimonial-card {% if forloop.index == section.settings.featured_index %}testimonial-featured{% endif %}" {{ block.shopify_attributes }}>
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"{{ block.settings.quote }}"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:{{ block.settings.avatar_bg }};color:{{ block.settings.avatar_color }}">
+              {{ block.settings.name | slice: 0 }}
+            </div>
+            <div>
+              <strong>{{ block.settings.name }}</strong>
+              <span>{{ block.settings.location }}</span>
+            </div>
+          </div>
+          {%- if block.settings.product_name != blank -%}
+            <div class="testimonial-product">
+              {%- if block.settings.product_image != blank -%}
+                <img src="{{ block.settings.product_image | image_url: width: 80 }}" alt="{{ block.settings.product_name }}" loading="lazy" />
+              {%- endif -%}
+              <span>{{ block.settings.product_name }}</span>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="testimonials-summary">
+      <div class="ts-score">{{ section.settings.score }}<span>/5</span></div>
+      <div class="ts-stars">★★★★★</div>
+      <div class="ts-count">Basé sur <strong>{{ section.settings.total_reviews }} avis vérifiés</strong></div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Avis clients",
+  "settings": [
+    { "type": "text",   "id": "heading",        "label": "Titre",          "default": "Ce que disent nos mamans" },
+    { "type": "text",   "id": "subheading",     "label": "Sous-titre",     "default": "+10 000 familles marocaines nous font confiance" },
+    { "type": "text",   "id": "score",          "label": "Note (ex: 4.9)", "default": "4.9" },
+    { "type": "text",   "id": "total_reviews",  "label": "Nombre d'avis",  "default": "1 248" },
+    { "type": "number", "id": "featured_index", "label": "Index avis mis en avant (1, 2, 3…)", "default": 2 }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Avis",
+      "settings": [
+        { "type": "textarea",    "id": "quote",        "label": "Texte de l'avis" },
+        { "type": "text",        "id": "name",         "label": "Prénom + initiale", "default": "Sara M." },
+        { "type": "text",        "id": "location",     "label": "Ville + info",      "default": "Casablanca · Maman de Nour (4 mois)" },
+        { "type": "text",        "id": "avatar_bg",    "label": "Couleur fond avatar", "default": "#e8f4f8" },
+        { "type": "text",        "id": "avatar_color", "label": "Couleur texte avatar", "default": "#1a5c6e" },
+        { "type": "text",        "id": "product_name", "label": "Produit acheté" },
+        { "type": "image_picker","id": "product_image","label": "Photo produit" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{
+    "name": "Avis clients",
+    "blocks": [
+      {
+        "type": "review",
+        "settings": {
+          "quote": "Les couches Pampers sont arrivées le lendemain de ma commande. Qualité parfaite et le prix est vraiment imbattable au Maroc !",
+          "name": "Sara M.",
+          "location": "Casablanca · Maman de Nour (4 mois)",
+          "avatar_bg": "#e8f4f8",
+          "avatar_color": "#1a5c6e",
+          "product_name": "Pampers Premium T3"
+        }
+      },
+      {
+        "type": "review",
+        "settings": {
+          "quote": "Super site pour les mamans marocaines ! Paiement à la livraison c'est tellement pratique. Les vêtements sont encore plus beaux en vrai.",
+          "name": "Fatima Z.",
+          "location": "Rabat · Maman de Yasmine (8 mois)",
+          "avatar_bg": "#fce8f4",
+          "avatar_color": "#9b1b6e",
+          "product_name": "Ensemble bébé 3 pièces"
+        }
+      },
+      {
+        "type": "review",
+        "settings": {
+          "quote": "Les Huggies à bon prix et la livraison ultra rapide à Marrakech. Le service client répond vite sur WhatsApp. Je recommande à toutes les mamans !",
+          "name": "Nadia K.",
+          "location": "Marrakech · Maman de Adam (2 mois)",
+          "avatar_bg": "#e8fff0",
+          "avatar_color": "#1a7a4a",
+          "product_name": "Huggies Elite Soft T1"
+        }
+      }
+    ]
+  }]
+}
+{% endschema %}

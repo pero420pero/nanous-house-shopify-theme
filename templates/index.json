@@ -1,0 +1,186 @@
+{
+  "sections": {
+    "hero-banner": {
+      "type": "hero-banner",
+      "blocks": {
+        "slide-1": {
+          "type": "slide",
+          "settings": {
+            "tag": "🌸 Nouvelles collections printemps 2025",
+            "heading": "Tout ce dont bébé a besoin",
+            "subheading": "Couches, vêtements, soins et alimentation — livrés à votre domicile en 24–48h.",
+            "button_label": "Découvrir la boutique",
+            "button_url": "/collections/all",
+            "button2_label": "Voir les soldes",
+            "button2_url": "/collections/soldes",
+            "bg_gradient": "linear-gradient(120deg,#0f3d4a 0%,#1a5c6e 45%,#2d9ccd 100%)"
+          }
+        },
+        "slide-2": {
+          "type": "slide",
+          "settings": {
+            "tag": "🎀 Collection vêtements bébé",
+            "heading": "Mode & confort pour bébé",
+            "subheading": "Pyjamas doux, ensembles tendance et tenues traditionnelles.",
+            "button_label": "Voir les vêtements",
+            "button_url": "/collections/vetements",
+            "bg_gradient": "linear-gradient(120deg,#3d1a5c 0%,#6b3fa0 50%,#c084fc 100%)"
+          }
+        }
+      },
+      "block_order": ["slide-1", "slide-2"],
+      "settings": {
+        "badge1": "Paiement à la livraison",
+        "badge2": "Livraison 24–48h",
+        "badge3": "+10 000 mamans satisfaites"
+      }
+    },
+    "categories": {
+      "type": "categories",
+      "blocks": {
+        "cat-1": { "type": "category", "settings": { "label": "Couches",          "sublabel": "Pampers, Huggies, Molfix…",    "emoji": "🍼", "url": "/collections/couches",          "bg_gradient": "linear-gradient(135deg,#e8f4f8 0%,#b8dde8 100%)" } },
+        "cat-2": { "type": "category", "settings": { "label": "Vêtements",        "sublabel": "Bodies, pyjamas, ensembles…",  "emoji": "👶", "url": "/collections/vetements",        "bg_gradient": "linear-gradient(135deg,#fce8f4 0%,#f4b8de 100%)" } },
+        "cat-3": { "type": "category", "settings": { "label": "Alimentation",     "sublabel": "Biberons, laits, petits pots…","emoji": "🍶", "url": "/collections/alimentation",     "bg_gradient": "linear-gradient(135deg,#fff8e8 0%,#f4e0b8 100%)" } },
+        "cat-4": { "type": "category", "settings": { "label": "Soins & Hygiène",  "sublabel": "Crèmes, lingettes…",           "emoji": "🧴", "url": "/collections/soins",            "bg_gradient": "linear-gradient(135deg,#e8f8f0 0%,#b8e8d0 100%)" } },
+        "cat-5": { "type": "category", "settings": { "label": "Jouets & Éveil",   "sublabel": "Hochets, tapis d'éveil…",      "emoji": "🧸", "url": "/collections/jouets",           "bg_gradient": "linear-gradient(135deg,#f8f0e8 0%,#e8d0b8 100%)" } },
+        "cat-6": { "type": "category", "settings": { "label": "Made in Morocco",  "sublabel": "Produits artisanaux locaux",   "emoji": "🇲🇦", "url": "/collections/made-in-morocco", "bg_gradient": "linear-gradient(135deg,#c8232c 0%,#006233 100%)", "is_morocco": true } }
+      },
+      "block_order": ["cat-1", "cat-2", "cat-3", "cat-4", "cat-5", "cat-6"],
+      "settings": {}
+    },
+    "feat-collections-banner": {
+      "type": "featured-collections-banner",
+      "blocks": {
+        "fc-1": { "type": "collection_card", "settings": { "heading": "Couches & Lingettes", "subheading": "Les meilleures marques aux meilleurs prix", "tag": "Bestseller", "url": "/collections/couches", "bg": "linear-gradient(135deg,#1a5c6e,#2d9ccd)" } },
+        "fc-2": { "type": "collection_card", "settings": { "heading": "Mode Bébé",           "tag": "Nouveauté", "url": "/collections/vetements", "bg": "linear-gradient(135deg,#6b3fa0,#c084fc)" } },
+        "fc-3": { "type": "collection_card", "settings": { "heading": "Soins & Confort",     "tag": "Naturel",   "url": "/collections/soins",     "bg": "linear-gradient(135deg,#1a7a4a,#6fcf97)" } }
+      },
+      "block_order": ["fc-1", "fc-2", "fc-3"],
+      "settings": {
+        "heading": "Collections phares",
+        "view_all_label": "Voir tout",
+        "view_all_url": "/collections"
+      }
+    },
+    "bestsellers": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Meilleures ventes",
+        "view_all_label": "Voir tout",
+        "collection": "",
+        "products_to_show": 8
+      }
+    },
+    "lifestyle-banner": {
+      "type": "lifestyle-banner",
+      "settings": {
+        "tag": "🇲🇦 Livraison nationale",
+        "heading": "Commandez ce soir, reçu demain",
+        "subheading": "Livraison rapide dans tout le Maroc — Casablanca, Rabat, Marrakech, Fès, Tanger et plus de 50 villes.",
+        "stat1_value": "24–48h",
+        "stat1_label": "Délai de livraison",
+        "stat2_value": "0 DH",
+        "stat2_label": "Frais de port dès 300 DH",
+        "stat3_value": "100%",
+        "stat3_label": "Paiement à la livraison",
+        "button_label": "Commander maintenant",
+        "button_url": "/collections/all",
+        "bg_gradient": "linear-gradient(120deg,#0f3d4a 0%,#1a5c6e 100%)"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "rev-1": {
+          "type": "review",
+          "settings": {
+            "quote": "Les couches Pampers sont arrivées le lendemain de ma commande. Qualité parfaite et le prix est vraiment imbattable au Maroc !",
+            "name": "Sara M.",
+            "location": "Casablanca · Maman de Nour (4 mois)",
+            "avatar_bg": "#e8f4f8",
+            "avatar_color": "#1a5c6e",
+            "product_name": "Pampers Premium T3"
+          }
+        },
+        "rev-2": {
+          "type": "review",
+          "settings": {
+            "quote": "Super site pour les mamans marocaines ! Paiement à la livraison c'est tellement pratique. Les vêtements sont encore plus beaux en vrai. Bravo !",
+            "name": "Fatima Z.",
+            "location": "Rabat · Maman de Yasmine (8 mois)",
+            "avatar_bg": "#fce8f4",
+            "avatar_color": "#9b1b6e",
+            "product_name": "Ensemble bébé 3 pièces"
+          }
+        },
+        "rev-3": {
+          "type": "review",
+          "settings": {
+            "quote": "Les Huggies à bon prix et la livraison ultra rapide à Marrakech. Le service client répond vite sur WhatsApp. Je recommande !",
+            "name": "Nadia K.",
+            "location": "Marrakech · Maman de Adam (2 mois)",
+            "avatar_bg": "#e8fff0",
+            "avatar_color": "#1a7a4a",
+            "product_name": "Huggies Elite Soft T1"
+          }
+        }
+      },
+      "block_order": ["rev-1", "rev-2", "rev-3"],
+      "settings": {
+        "heading": "Ce que disent nos mamans",
+        "subheading": "+10 000 familles marocaines nous font confiance",
+        "score": "4.9",
+        "total_reviews": "1 248",
+        "featured_index": 2
+      }
+    },
+    "promo-strip": {
+      "type": "promo-strip",
+      "settings": {
+        "heading": "Livraison rapide partout au Maroc",
+        "subheading": "Commandez maintenant et recevez vos produits bébé en 24–48h.",
+        "button_label": "Voir les promotions",
+        "button_url": "/collections/promotions"
+      }
+    },
+    "trust-badges": {
+      "type": "trust-badges",
+      "blocks": {
+        "badge-1": { "type": "badge", "settings": { "icon": "check-shield", "title": "Paiement à la livraison", "subtitle": "Payez à la réception de votre colis" } },
+        "badge-2": { "type": "badge", "settings": { "icon": "truck",        "title": "Livraison 24–48h",        "subtitle": "Partout au Maroc" } },
+        "badge-3": { "type": "badge", "settings": { "icon": "shield",       "title": "Produits 100% authentiques","subtitle": "Garantie qualité originale" } },
+        "badge-4": { "type": "badge", "settings": { "icon": "phone",        "title": "Service WhatsApp",        "subtitle": "Disponible 7j/7" } }
+      },
+      "block_order": ["badge-1", "badge-2", "badge-3", "badge-4"],
+      "settings": {}
+    },
+    "featured-brands": {
+      "type": "featured-brands",
+      "blocks": {
+        "brand-1": { "type": "brand", "settings": { "name": "Pampers" } },
+        "brand-2": { "type": "brand", "settings": { "name": "Huggies" } },
+        "brand-3": { "type": "brand", "settings": { "name": "Johnson's" } },
+        "brand-4": { "type": "brand", "settings": { "name": "Chicco" } },
+        "brand-5": { "type": "brand", "settings": { "name": "Mustela" } },
+        "brand-6": { "type": "brand", "settings": { "name": "Molfix" } }
+      },
+      "block_order": ["brand-1", "brand-2", "brand-3", "brand-4", "brand-5", "brand-6"],
+      "settings": {
+        "heading": "Nos marques",
+        "view_all_label": "Voir tout",
+        "view_all_url": "/collections"
+      }
+    }
+  },
+  "order": [
+    "hero-banner",
+    "categories",
+    "feat-collections-banner",
+    "bestsellers",
+    "lifestyle-banner",
+    "testimonials",
+    "promo-strip",
+    "trust-badges",
+    "featured-brands"
+  ]
+}

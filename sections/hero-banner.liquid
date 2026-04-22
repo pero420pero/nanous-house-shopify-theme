@@ -1,0 +1,119 @@
+{% comment %} ── HERO BANNER — full-width grid, 3 configurable slides ── {% endcomment %}
+
+<section class="hero" id="hero-slider-{{ section.id }}">
+
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'slide' -%}
+      <div class="hero-slide {% if forloop.first %}active{% endif %}" style="background: {{ block.settings.bg_gradient }};" {{ block.shopify_attributes }}>
+        <div class="hero-text-wrap">
+          {%- if block.settings.tag != blank -%}
+            <span class="hero-tag">{{ block.settings.tag }}</span>
+          {%- endif -%}
+          <h1>{{ block.settings.heading }}</h1>
+          <p>{{ block.settings.subheading }}</p>
+          <div class="hero-ctas">
+            {%- if block.settings.button_label != blank -%}
+              <a href="{{ block.settings.button_url }}" class="btn btn-primary">{{ block.settings.button_label }}</a>
+            {%- endif -%}
+            {%- if block.settings.button2_label != blank -%}
+              <a href="{{ block.settings.button2_url }}" class="btn btn-outline-white">{{ block.settings.button2_label }}</a>
+            {%- endif -%}
+          </div>
+          <div class="hero-reassurance">
+            {%- if section.settings.badge1 != blank -%}<span>✓ {{ section.settings.badge1 }}</span>{%- endif -%}
+            {%- if section.settings.badge2 != blank -%}<span>✓ {{ section.settings.badge2 }}</span>{%- endif -%}
+            {%- if section.settings.badge3 != blank -%}<span>✓ {{ section.settings.badge3 }}</span>{%- endif -%}
+          </div>
+        </div>
+        <div class="hero-image-wrap">
+          {%- if block.settings.image != blank -%}
+            <img
+              src="{{ block.settings.image | image_url: width: 900 }}"
+              srcset="{{ block.settings.image | image_url: width: 480 }} 480w,
+                      {{ block.settings.image | image_url: width: 700 }} 700w,
+                      {{ block.settings.image | image_url: width: 900 }} 900w"
+              sizes="50vw"
+              alt="{{ block.settings.image.alt | escape }}"
+              loading="{{ forloop.first | iif: 'eager', 'lazy' }}"
+            />
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- if section.blocks.size > 1 -%}
+    <div class="hero-dots" id="hero-dots-{{ section.id }}">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'slide' -%}
+          <span class="dot {% if forloop.first %}active{% endif %}" data-slide="{{ forloop.index0 }}"></span>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <button class="hero-arrow hero-prev" aria-label="Précédent">‹</button>
+    <button class="hero-arrow hero-next" aria-label="Suivant">›</button>
+  {%- endif -%}
+
+</section>
+
+<script>
+(function(){
+  var section = document.getElementById('hero-slider-{{ section.id }}');
+  if (!section) return;
+  var slides = section.querySelectorAll('.hero-slide');
+  var dots   = section.querySelectorAll('.dot');
+  var prev   = section.querySelector('.hero-prev');
+  var next   = section.querySelector('.hero-next');
+  if (slides.length < 2) return;
+  var current = 0, timer;
+
+  function goTo(idx) {
+    slides[current].classList.remove('active');
+    if (dots[current]) dots[current].classList.remove('active');
+    current = (idx + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    if (dots[current]) dots[current].classList.add('active');
+  }
+
+  dots.forEach(function(d, i) { d.addEventListener('click', function() { clearInterval(timer); goTo(i); startAuto(); }); });
+  if (prev) prev.addEventListener('click', function() { clearInterval(timer); goTo(current - 1); startAuto(); });
+  if (next) next.addEventListener('click', function() { clearInterval(timer); goTo(current + 1); startAuto(); });
+
+  function startAuto() { timer = setInterval(function() { goTo(current + 1); }, 5000); }
+  startAuto();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Bannière héro",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "badge1", "label": "Badge réassurance 1", "default": "Paiement à la livraison" },
+    { "type": "text", "id": "badge2", "label": "Badge réassurance 2", "default": "Livraison 24–48h" },
+    { "type": "text", "id": "badge3", "label": "Badge réassurance 3", "default": "+10 000 mamans satisfaites" }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "text",         "id": "tag",          "label": "Étiquette (ex: 🌸 Nouveautés)", "default": "🌸 Nouvelles collections 2025" },
+        { "type": "text",         "id": "heading",      "label": "Titre",      "default": "Tout ce dont bébé a besoin" },
+        { "type": "textarea",     "id": "subheading",   "label": "Sous-titre", "default": "Couches, vêtements, soins — livrés à votre domicile en 24–48h." },
+        { "type": "text",         "id": "button_label", "label": "Bouton 1",   "default": "Découvrir la boutique" },
+        { "type": "url",          "id": "button_url",   "label": "Lien bouton 1" },
+        { "type": "text",         "id": "button2_label","label": "Bouton 2 (optionnel)" },
+        { "type": "url",          "id": "button2_url",  "label": "Lien bouton 2" },
+        { "type": "image_picker", "id": "image",        "label": "Image (côté droit)" },
+        { "type": "text",         "id": "bg_gradient",  "label": "Couleur fond CSS", "default": "linear-gradient(120deg,#0f3d4a 0%,#1a5c6e 45%,#2d9ccd 100%)" }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [{
+    "name": "Bannière héro",
+    "blocks": [{ "type": "slide" }]
+  }]
+}
+{% endschema %}

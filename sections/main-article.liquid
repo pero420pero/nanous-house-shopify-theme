@@ -1,0 +1,62 @@
+{% comment %} ── ARTICLE SECTION ── {% endcomment %}
+
+<div class="container" style="padding:40px 0 80px">
+
+  <nav style="font-size:.82rem;color:var(--muted);margin-bottom:28px">
+    <a href="{{ routes.root_url }}" style="color:var(--muted);text-decoration:none">Accueil</a> /
+    <a href="{{ blog.url }}" style="color:var(--muted);text-decoration:none">{{ blog.title }}</a> /
+    <span style="color:var(--text);font-weight:600">{{ article.title }}</span>
+  </nav>
+
+  <article style="max-width:740px">
+
+    {%- if article.image -%}
+      <img
+        src="{{ article.image | image_url: width: 900 }}"
+        alt="{{ article.image.alt | escape | default: article.title }}"
+        style="width:100%;border-radius:16px;margin-bottom:32px;max-height:460px;object-fit:cover"
+        loading="eager"
+        width="900" height="460"
+      />
+    {%- endif -%}
+
+    <header style="margin-bottom:32px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap">
+        <span style="font-size:.75rem;background:#f0fdf4;color:#065f46;padding:4px 12px;border-radius:20px;font-weight:600">
+          {{ blog.title }}
+        </span>
+        <time style="font-size:.8rem;color:var(--muted)" datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+          {{ article.published_at | date: "%d %B %Y" }}
+        </time>
+      </div>
+      <h1 style="font-size:1.8rem;font-weight:800;margin:0 0 12px;line-height:1.25">{{ article.title }}</h1>
+      {%- if article.author != blank -%}
+        <p style="font-size:.85rem;color:var(--muted);margin:0">Par {{ article.author }}</p>
+      {%- endif -%}
+    </header>
+
+    <div class="rte" style="line-height:1.8;font-size:.95rem;color:var(--text)">
+      {{ article.content }}
+    </div>
+
+    {%- if article.tags.size > 0 -%}
+      <div style="margin-top:32px;padding-top:24px;border-top:1.5px solid var(--border)">
+        <span style="font-size:.82rem;font-weight:600;color:var(--muted)">Tags : </span>
+        {%- for tag in article.tags -%}
+          <a href="{{ blog.url }}/tagged/{{ tag | handle }}" style="display:inline-block;padding:4px 12px;border:1.5px solid var(--border);border-radius:20px;font-size:.78rem;text-decoration:none;color:var(--text);margin:4px 4px 0 0">{{ tag }}</a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <div style="margin-top:32px">
+      <a href="{{ blog.url }}" style="font-size:.88rem;font-weight:600;color:var(--teal)">← Retour au blog</a>
+    </div>
+  </article>
+</div>
+
+{% schema %}
+{
+  "name": "Article",
+  "settings": []
+}
+{% endschema %}

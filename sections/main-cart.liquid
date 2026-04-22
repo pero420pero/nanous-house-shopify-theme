@@ -1,0 +1,139 @@
+{% comment %} ── CART PAGE SECTION ── {% endcomment %}
+
+<div class="container" style="padding:40px 0 80px;min-height:60vh">
+
+  <nav style="font-size:.82rem;color:var(--muted);margin-bottom:24px">
+    <a href="{{ routes.root_url }}" style="color:var(--muted);text-decoration:none">Accueil</a> /
+    <span style="color:var(--text);font-weight:600">Panier</span>
+  </nav>
+
+  {%- if cart.item_count > 0 -%}
+
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:12px">
+      <h1 style="font-size:1.6rem;font-weight:800;margin:0">
+        Mon panier
+        <span style="font-size:1rem;font-weight:500;color:var(--muted)">({{ cart.item_count }} article{{ cart.item_count | plural: '', 's' }})</span>
+      </h1>
+      <a href="{{ routes.all_products_collection_url }}" style="font-size:.85rem;color:var(--teal)">← Continuer mes achats</a>
+    </div>
+
+    <div style="display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap">
+
+      <!-- Cart items list -->
+      <div style="flex:1;min-width:0">
+        {%- for item in cart.items -%}
+          <div class="cart-item" style="display:flex;gap:16px;align-items:flex-start;padding:20px 0;border-bottom:1.5px solid var(--border)">
+            <a href="{{ item.url }}" style="flex-shrink:0">
+              <img
+                src="{{ item.image | image_url: width: 100 }}"
+                alt="{{ item.title | escape }}"
+                width="90" height="90"
+                style="object-fit:contain;border-radius:10px;background:#f5f7fa;border:1.5px solid var(--border)"
+                loading="lazy"
+              />
+            </a>
+            <div style="flex:1;min-width:0">
+              <a href="{{ item.url }}" style="color:var(--text);text-decoration:none">
+                <p style="font-weight:600;margin:0 0 4px;font-size:.95rem">{{ item.product.title }}</p>
+              </a>
+              {%- unless item.variant.title == 'Default Title' -%}
+                <p style="font-size:.8rem;color:var(--muted);margin:0 0 6px">{{ item.variant.title }}</p>
+              {%- endunless -%}
+              {%- if item.vendor != blank -%}
+                <p style="font-size:.78rem;color:var(--muted);margin:0 0 10px;font-weight:500">{{ item.vendor }}</p>
+              {%- endif -%}
+              <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+                <div style="display:flex;align-items:center;border:1.5px solid var(--border);border-radius:8px;overflow:hidden">
+                  <button
+                    type="button"
+                    onclick="cartUpdateLine({{ forloop.index }}, {{ item.quantity | minus: 1 }})"
+                    style="padding:6px 12px;background:none;border:none;cursor:pointer;font-size:1rem;color:var(--text)"
+                    aria-label="Diminuer"
+                  >−</button>
+                  <span style="padding:6px 10px;font-weight:600;font-size:.9rem;min-width:24px;text-align:center">{{ item.quantity }}</span>
+                  <button
+                    type="button"
+                    onclick="cartUpdateLine({{ forloop.index }}, {{ item.quantity | plus: 1 }})"
+                    style="padding:6px 12px;background:none;border:none;cursor:pointer;font-size:1rem;color:var(--text)"
+                    aria-label="Augmenter"
+                  >+</button>
+                </div>
+                <p style="font-weight:700;color:var(--teal);margin:0;font-size:.95rem">{{ item.line_price | money }}</p>
+                {%- if item.original_line_price != item.line_price -%}
+                  <p style="font-size:.8rem;color:var(--muted);text-decoration:line-through;margin:0">{{ item.original_line_price | money }}</p>
+                {%- endif -%}
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="cartUpdateLine({{ forloop.index }}, 0)"
+              aria-label="Supprimer"
+              style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:1.1rem;padding:4px;flex-shrink:0"
+            >✕</button>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <!-- Order summary -->
+      <div style="flex:0 0 320px;background:#f8fafc;border-radius:16px;padding:28px;border:1.5px solid var(--border);position:sticky;top:calc(var(--header-h) + 24px)">
+        <h3 style="font-size:1rem;font-weight:700;margin:0 0 20px">Récapitulatif de commande</h3>
+
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:.9rem">
+          <span style="color:var(--muted)">Sous-total ({{ cart.item_count }} articles)</span>
+          <span style="font-weight:600">{{ cart.total_price | money }}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:20px;font-size:.9rem">
+          <span style="color:var(--muted)">Livraison</span>
+          <span style="color:var(--teal);font-weight:600">Calculée à l'étape suivante</span>
+        </div>
+
+        <hr style="border:none;border-top:1.5px solid var(--border);margin:0 0 16px"/>
+
+        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.05rem;margin-bottom:24px">
+          <span>Total</span>
+          <span style="color:var(--teal)">{{ cart.total_price | money }}</span>
+        </div>
+
+        <a href="/checkout" class="btn btn-teal" style="display:block;text-align:center;padding:14px;font-size:.95rem;font-weight:700;text-decoration:none;border-radius:12px">
+          Commander →
+        </a>
+        <p style="text-align:center;font-size:.75rem;color:var(--muted);margin:12px 0 0">
+          🔒 Paiement sécurisé • Paiement à la livraison disponible
+        </p>
+      </div>
+
+    </div>
+
+  {%- else -%}
+
+    <div style="text-align:center;padding:80px 20px">
+      <div style="font-size:4rem;margin-bottom:20px">🛒</div>
+      <h2 style="font-size:1.4rem;font-weight:800;margin:0 0 10px">Votre panier est vide</h2>
+      <p style="color:var(--muted);margin:0 0 28px">Découvrez nos produits bébé et ajoutez vos favoris au panier.</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn btn-teal">Découvrir nos produits</a>
+    </div>
+
+  {%- endif -%}
+</div>
+
+<script>
+function cartUpdateLine(line, qty) {
+  fetch('/cart/change.js', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ line: line, quantity: qty })
+  })
+  .then(r => r.json())
+  .then(cart => {
+    document.querySelectorAll('#cart-count').forEach(el => el.textContent = cart.item_count);
+    window.location.reload();
+  });
+}
+</script>
+
+{% schema %}
+{
+  "name": "Panier",
+  "settings": []
+}
+{% endschema %}

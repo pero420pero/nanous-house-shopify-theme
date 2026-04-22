@@ -1,0 +1,73 @@
+{% comment %} ── CUSTOMER LOGIN SECTION ── {% endcomment %}
+
+<div style="min-height:70vh;display:flex;align-items:center;justify-content:center;padding:40px 20px">
+  <div style="width:100%;max-width:420px">
+
+    <div style="text-align:center;margin-bottom:32px">
+      <a href="{{ routes.root_url }}" style="text-decoration:none;color:var(--text)">
+        <span style="font-size:1.5rem">🏠</span>
+        <strong style="font-size:1rem;display:block;margin-top:4px">NANOU'S HOUSE</strong>
+      </a>
+      <h1 style="font-size:1.4rem;font-weight:800;margin:16px 0 4px">Connexion</h1>
+      <p style="color:var(--muted);font-size:.88rem;margin:0">Connectez-vous pour accéder à votre compte</p>
+    </div>
+
+    {%- form 'customer_login' -%}
+      {%- if form.errors -%}
+        <div style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:10px;padding:14px 16px;margin-bottom:20px;font-size:.85rem;color:#b91c1c">
+          {{ form.errors | default_errors }}
+        </div>
+      {%- endif -%}
+
+      <div style="margin-bottom:16px">
+        <label for="CustomerEmail" style="display:block;font-size:.85rem;font-weight:600;margin-bottom:6px">Email</label>
+        <input
+          type="email"
+          name="customer[email]"
+          id="CustomerEmail"
+          autocomplete="email"
+          placeholder="votre@email.com"
+          style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:.9rem;font-family:inherit;outline:none;box-sizing:border-box"
+          required
+        />
+      </div>
+
+      <div style="margin-bottom:8px">
+        <label for="CustomerPassword" style="display:block;font-size:.85rem;font-weight:600;margin-bottom:6px">Mot de passe</label>
+        <input
+          type="password"
+          name="customer[password]"
+          id="CustomerPassword"
+          autocomplete="current-password"
+          placeholder="••••••••"
+          style="width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:.9rem;font-family:inherit;outline:none;box-sizing:border-box"
+          required
+        />
+      </div>
+
+      <div style="text-align:right;margin-bottom:20px">
+        <a href="{{ routes.account_recover_url }}" style="font-size:.82rem;color:var(--teal)">Mot de passe oublié ?</a>
+      </div>
+
+      <button type="submit" class="btn btn-teal" style="width:100%;padding:14px;font-size:.95rem;font-weight:700;border-radius:10px">
+        Se connecter
+      </button>
+    {%- endform -%}
+
+    <p style="text-align:center;margin-top:20px;font-size:.88rem;color:var(--muted)">
+      Pas encore de compte ?
+      <a href="{{ routes.account_register_url }}" style="color:var(--teal);font-weight:600">Créer un compte</a>
+    </p>
+
+    <p style="text-align:center;margin-top:8px">
+      <a href="{{ routes.root_url }}" style="font-size:.82rem;color:var(--muted)">← Continuer sans connexion</a>
+    </p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Connexion",
+  "settings": []
+}
+{% endschema %}

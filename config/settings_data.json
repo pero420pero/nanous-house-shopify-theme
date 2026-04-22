@@ -1,0 +1,10 @@
+{
+  "current": {
+    "color_primary": "#1a9490",
+    "color_accent": "#2d9ccd",
+    "color_promo": "#e53935",
+    "color_text": "#1a1a2e",
+    "color_bg": "#ffffff"
+  },
+  "presets": {}
+}

@@ -1,0 +1,81 @@
+{% comment %} ── FEATURED COLLECTIONS BANNER — 3 photo cards ── {% endcomment %}
+
+<section class="feat-collections">
+  <div class="container">
+    <div class="section-header">
+      <h2>{{ section.settings.heading }}</h2>
+      <a href="{{ section.settings.view_all_url }}" class="view-all">{{ section.settings.view_all_label }} →</a>
+    </div>
+    <div class="feat-cols-grid">
+
+      {%- assign large_block = section.blocks[0] -%}
+      {%- if large_block -%}
+        <a href="{{ large_block.settings.url }}" class="feat-col-card feat-col-large">
+          <div class="feat-col-img" style="background: {{ large_block.settings.bg }}">
+            {%- if large_block.settings.image != blank -%}
+              <img src="{{ large_block.settings.image | image_url: width: 700 }}" alt="{{ large_block.settings.heading }}" loading="lazy" />
+            {%- endif -%}
+          </div>
+          <div class="feat-col-overlay">
+            {%- if large_block.settings.tag != blank -%}<span class="feat-col-tag">{{ large_block.settings.tag }}</span>{%- endif -%}
+            <h3>{{ large_block.settings.heading }}</h3>
+            {%- if large_block.settings.subheading != blank -%}<p>{{ large_block.settings.subheading }}</p>{%- endif -%}
+            <span class="feat-col-cta">Découvrir →</span>
+          </div>
+        </a>
+      {%- endif -%}
+
+      <div class="feat-col-stack">
+        {%- for block in section.blocks offset: 1 -%}
+          <a href="{{ block.settings.url }}" class="feat-col-card" {{ block.shopify_attributes }}>
+            <div class="feat-col-img" style="background: {{ block.settings.bg }}">
+              {%- if block.settings.image != blank -%}
+                <img src="{{ block.settings.image | image_url: width: 400 }}" alt="{{ block.settings.heading }}" loading="lazy" />
+              {%- endif -%}
+            </div>
+            <div class="feat-col-overlay">
+              {%- if block.settings.tag != blank -%}<span class="feat-col-tag">{{ block.settings.tag }}</span>{%- endif -%}
+              <h3>{{ block.settings.heading }}</h3>
+              <span class="feat-col-cta">Voir la collection →</span>
+            </div>
+          </a>
+        {%- endfor -%}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections phares",
+  "settings": [
+    { "type": "text", "id": "heading",        "label": "Titre",        "default": "Collections phares" },
+    { "type": "text", "id": "view_all_label", "label": "Texte lien",   "default": "Voir tout" },
+    { "type": "url",  "id": "view_all_url",   "label": "Lien 'Voir tout'" }
+  ],
+  "blocks": [
+    {
+      "type": "collection_card",
+      "name": "Carte collection",
+      "settings": [
+        { "type": "text",         "id": "heading",    "label": "Titre",          "default": "Couches & Lingettes" },
+        { "type": "text",         "id": "subheading", "label": "Sous-titre" },
+        { "type": "text",         "id": "tag",        "label": "Étiquette",      "default": "Bestseller" },
+        { "type": "url",          "id": "url",        "label": "Lien" },
+        { "type": "image_picker", "id": "image",      "label": "Photo" },
+        { "type": "text",         "id": "bg",         "label": "Couleur fond CSS", "default": "linear-gradient(135deg,#1a5c6e,#2d9ccd)" }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [{
+    "name": "Collections phares",
+    "blocks": [
+      { "type": "collection_card", "settings": { "heading": "Couches & Lingettes", "tag": "Bestseller",  "bg": "linear-gradient(135deg,#1a5c6e,#2d9ccd)" } },
+      { "type": "collection_card", "settings": { "heading": "Mode Bébé",           "tag": "Nouveauté",   "bg": "linear-gradient(135deg,#6b3fa0,#c084fc)" } },
+      { "type": "collection_card", "settings": { "heading": "Soins & Confort",     "tag": "Naturel",     "bg": "linear-gradient(135deg,#1a7a4a,#6fcf97)" } }
+    ]
+  }]
+}
+{% endschema %}

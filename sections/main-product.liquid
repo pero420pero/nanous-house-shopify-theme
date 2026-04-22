@@ -1,0 +1,211 @@
+{% comment %} ── MAIN PRODUCT PAGE SECTION ── {% endcomment %}
+
+{%- assign product = product -%}
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign on_sale = false -%}
+{%- if product.compare_at_price > product.price -%}{%- assign on_sale = true -%}{%- endif -%}
+
+<div class="product-page">
+  <div class="container">
+
+    <div class="breadcrumb" style="margin-bottom:24px">
+      <a href="{{ routes.root_url }}">Accueil</a><span>/</span>
+      {%- if product.collections.first -%}
+        <a href="{{ product.collections.first.url }}">{{ product.collections.first.title }}</a><span>/</span>
+      {%- endif -%}
+      <span>{{ product.title }}</span>
+    </div>
+
+    <div class="product-layout">
+
+      <!-- GALLERY -->
+      <div class="product-gallery">
+        <div class="gallery-main">
+          {%- if product.available == false -%}
+            <span class="gallery-badge-new">ÉPUISÉ</span>
+          {%- else -%}
+            <span class="gallery-badge-new">NEW</span>
+          {%- endif -%}
+          <img
+            id="main-img"
+            src="{{ product.featured_image | image_url: width: 700 }}"
+            alt="{{ product.featured_image.alt | escape | default: product.title }}"
+            width="700"
+            height="600"
+            loading="eager"
+          />
+          <button class="gallery-wishlist" aria-label="Favoris" onclick="toggleWishlist(this, {{ product.id }})">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="gallery-thumbs">
+          {%- for image in product.images -%}
+            <div class="gallery-thumb {% if forloop.first %}active{% endif %}" onclick="switchImage(this, '{{ image | image_url: width: 700 }}')">
+              <img src="{{ image | image_url: width: 120 }}" alt="{{ image.alt | escape }}" loading="lazy" />
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <!-- PRODUCT INFO -->
+      <div class="product-info-panel">
+
+        <div class="product-rating-bar">
+          <span class="stars">★★★★★</span>
+          <a href="#reviews">Voir les avis</a>
+        </div>
+
+        {%- if product.collections.first -%}
+          <div class="product-collection-tag">{{ product.collections.first.title }}</div>
+        {%- endif -%}
+
+        <h1 class="product-title-lg">{{ product.title }}</h1>
+
+        <div class="product-price-lg">
+          {%- if on_sale -%}
+            <span class="price-was">{{ product.compare_at_price | money }}</span>
+          {%- endif -%}
+          {{ product.price | money }}
+        </div>
+
+        {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            <p class="product-label">{{ option.name | upcase }}</p>
+            {%- if option.name == 'Couleur' or option.name == 'Color' -%}
+              <div class="color-swatches">
+                {%- for value in option.values -%}
+                  <button
+                    class="color-swatch {% if value == option.selected_value %}active{% endif %}"
+                    style="background: {{ value | downcase | replace: ' ', '' }}; border: 2px solid #e5e7eb"
+                    title="{{ value }}"
+                    onclick="selectOption({{ option.position }}, '{{ value }}')"
+                  ></button>
+                {%- endfor -%}
+              </div>
+            {%- elsif option.name == 'Taille' or option.name == 'Size' or option.name == 'Format' -%}
+              <div class="size-grid">
+                {%- for value in option.values -%}
+                  {%- assign is_available = false -%}
+                  {%- for variant in product.variants -%}
+                    {%- if variant.option1 == value or variant.option2 == value or variant.option3 == value -%}
+                      {%- if variant.available -%}{%- assign is_available = true -%}{%- endif -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                  <button
+                    class="size-btn {% if value == option.selected_value %}active{% endif %} {% unless is_available %}sold-out{% endunless %}"
+                    {% unless is_available %}disabled{% endunless %}
+                    onclick="selectOption({{ option.position }}, '{{ value }}')"
+                  >{{ value }}</button>
+                {%- endfor -%}
+              </div>
+            {%- else -%}
+              <div class="size-grid">
+                {%- for value in option.values -%}
+                  <button
+                    class="size-btn {% if value == option.selected_value %}active{% endif %}"
+                    onclick="selectOption({{ option.position }}, '{{ value }}')"
+                  >{{ value }}</button>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endunless -%}
+
+        <form id="product-form" action="/cart/add" method="post" enctype="multipart/form-data">
+          <input type="hidden" name="id" value="{{ current_variant.id }}" id="variant-id" />
+          <button type="submit" class="btn-select-size ready btn-add-to-cart-lg" id="add-to-cart-btn"
+            {%- unless current_variant.available %} disabled{% endunless %}>
+            {%- if current_variant.available -%}Ajouter au panier{%- else -%}Épuisé{%- endif -%}
+          </button>
+        </form>
+
+        <div class="return-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.6"/></svg>
+          Retour gratuit sous 30 jours
+        </div>
+
+        <div style="display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted);background:#f8fafc;border:1px solid var(--border);border-radius:6px;padding:8px 12px">🚚 Livraison 24–48h</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted);background:#f8fafc;border:1px solid var(--border);border-radius:6px;padding:8px 12px">💳 Paiement à la livraison</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted);background:#f8fafc;border:1px solid var(--border);border-radius:6px;padding:8px 12px">✅ Produit authentique</div>
+        </div>
+
+        {%- if product.description != blank -%}
+        <div class="product-accordion">
+          <div class="accordion-item open">
+            <div class="accordion-header">
+              Détails du produit
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="accordion-body">{{ product.description }}</div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">
+              Livraison & Retours
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="accordion-body">Livraison partout au Maroc en 24–48h. Paiement à la livraison disponible. Retour gratuit sous 30 jours.</div>
+          </div>
+        </div>
+        {%- endif -%}
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Gallery switch
+function switchImage(thumb, src) {
+  document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+  thumb.classList.add('active');
+  document.getElementById('main-img').src = src;
+}
+
+// Option selection (basic — use Shopify variant JS for full implementation)
+var selectedOptions = {};
+function selectOption(position, value) {
+  selectedOptions[position] = value;
+  document.querySelectorAll(`.size-btn, .color-swatch`).forEach(btn => {
+    if (btn.textContent.trim() === value || btn.title === value) btn.classList.add('active');
+  });
+}
+
+// AJAX add to cart
+document.getElementById('product-form')?.addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('add-to-cart-btn');
+  const variantId = document.getElementById('variant-id').value;
+  btn.textContent = 'Ajout en cours...';
+  btn.disabled = true;
+  fetch('/cart/add.js', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id: variantId, quantity: 1 })
+  })
+  .then(r => r.json())
+  .then(() => fetch('/cart.js'))
+  .then(r => r.json())
+  .then(cart => {
+    updateCartBadge(cart.item_count);
+    btn.textContent = '✓ Ajouté au panier !';
+    btn.style.background = '#10b981';
+    setTimeout(() => { btn.textContent = 'Ajouter au panier'; btn.style.background = ''; btn.disabled = false; }, 2000);
+  })
+  .catch(() => { btn.textContent = 'Erreur – réessayer'; btn.disabled = false; });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Produit principal",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_quantity",
+      "label": "Afficher le sélecteur de quantité",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

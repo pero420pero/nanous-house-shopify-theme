@@ -1,0 +1,183 @@
+{% comment %} ── HEADER with Mega Menu ── {% endcomment %}
+
+<header class="header" id="header">
+  <div class="header-inner container">
+
+    <!-- Logo -->
+    <a href="{{ routes.root_url }}" class="logo" aria-label="{{ shop.name }}">
+      {%- if section.settings.logo != blank -%}
+        <img src="{{ section.settings.logo | image_url: width: 200 }}" alt="{{ shop.name }}" width="160" height="48" loading="eager" />
+      {%- else -%}
+        <div class="logo-text">
+          <span class="logo-icon">🏠</span>
+          <div><strong>{{ shop.name | upcase }}</strong><small>DAR ANYA</small></div>
+        </div>
+      {%- endif -%}
+    </a>
+
+    <!-- Main Nav -->
+    <nav class="main-nav" aria-label="Navigation principale">
+      <ul class="nav-list">
+
+        {%- if section.settings.sale_label != blank -%}
+          <li class="nav-item nav-sale">
+            <a href="{{ section.settings.sale_url }}" class="nav-link">{{ section.settings.sale_label }}</a>
+          </li>
+        {%- endif -%}
+
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'nav_link' -%}
+              <li class="nav-item" {{ block.shopify_attributes }}>
+                <a href="{{ block.settings.url }}" class="nav-link">{{ block.settings.label }}</a>
+              </li>
+
+            {%- when 'mega_menu' -%}
+              <li class="nav-item has-mega" {{ block.shopify_attributes }}>
+                <a href="{{ block.settings.url }}" class="nav-link">{{ block.settings.label }}</a>
+                <div class="mega-menu {% if block.settings.wide %}mega-wide{% endif %}">
+                  <div class="mega-inner container">
+                    {%- if block.settings.col1_heading != blank -%}
+                      <div class="mega-col">
+                        <h4 class="mega-heading">{{ block.settings.col1_heading }}</h4>
+                        <ul>
+                          {%- assign col1_links = linklists[block.settings.col1_menu].links -%}
+                          {%- for link in col1_links -%}
+                            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                          {%- endfor -%}
+                        </ul>
+                      </div>
+                    {%- endif -%}
+                    {%- if block.settings.col2_heading != blank -%}
+                      <div class="mega-col">
+                        <h4 class="mega-heading">{{ block.settings.col2_heading }}</h4>
+                        <ul>
+                          {%- assign col2_links = linklists[block.settings.col2_menu].links -%}
+                          {%- for link in col2_links -%}
+                            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                          {%- endfor -%}
+                        </ul>
+                      </div>
+                    {%- endif -%}
+                    {%- if block.settings.col3_heading != blank -%}
+                      <div class="mega-col">
+                        <h4 class="mega-heading">{{ block.settings.col3_heading }}</h4>
+                        <ul>
+                          {%- assign col3_links = linklists[block.settings.col3_menu].links -%}
+                          {%- for link in col3_links -%}
+                            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                          {%- endfor -%}
+                        </ul>
+                      </div>
+                    {%- endif -%}
+                    {%- if block.settings.img1 != blank or block.settings.img2 != blank or block.settings.img3 != blank -%}
+                      <div class="mega-images">
+                        {%- for i in (1..3) -%}
+                          {%- assign img_key = 'img' | append: i -%}
+                          {%- assign lbl_key = 'img' | append: i | append: '_label' -%}
+                          {%- assign url_key = 'img' | append: i | append: '_url' -%}
+                          {%- if block.settings[img_key] != blank -%}
+                            <a href="{{ block.settings[url_key] | default: '#' }}" class="mega-img-card">
+                              <img src="{{ block.settings[img_key] | image_url: width: 320 }}" alt="{{ block.settings[lbl_key] }}" loading="lazy" />
+                              <span>{{ block.settings[lbl_key] }}</span>
+                            </a>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      </div>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </li>
+          {%- endcase -%}
+        {%- endfor -%}
+
+      </ul>
+    </nav>
+
+    <!-- Actions -->
+    <div class="header-actions">
+      <form action="{{ routes.search_url }}" method="get" class="search-inline">
+        <input type="search" name="q" placeholder="{{ section.settings.search_placeholder }}" aria-label="Rechercher" value="{{ search.terms | escape }}" />
+        <input type="hidden" name="type" value="product" />
+        <button type="submit" aria-label="Rechercher">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+      </form>
+
+      <a href="/wishlist" aria-label="Favoris" class="icon-btn">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </a>
+      <a href="{{ routes.account_url }}" aria-label="Mon compte" class="icon-btn">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      <a href="{{ routes.cart_url }}" aria-label="Panier" class="icon-btn cart-icon">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-badge" id="cart-count">{{ cart.item_count }}</span>
+      </a>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Mobile nav -->
+  <div class="mobile-nav" id="mobile-nav">
+    <ul>
+      {%- if section.settings.sale_label != blank -%}
+        <li><a href="{{ section.settings.sale_url }}" class="nav-sale">{{ section.settings.sale_label }}</a></li>
+      {%- endif -%}
+      {%- for block in section.blocks -%}
+        <li><a href="{{ block.settings.url }}">{{ block.settings.label }}</a></li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "text",  "id": "sale_label", "label": "Label SOLDES", "default": "SOLDES" },
+    { "type": "url",   "id": "sale_url",   "label": "URL SOLDES" },
+    { "type": "text",  "id": "search_placeholder", "label": "Placeholder recherche", "default": "Rechercher un produit..." }
+  ],
+  "blocks": [
+    {
+      "type": "nav_link",
+      "name": "Lien simple",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Catégorie" },
+        { "type": "url",  "id": "url",   "label": "URL" }
+      ]
+    },
+    {
+      "type": "mega_menu",
+      "name": "Mega menu",
+      "settings": [
+        { "type": "text",     "id": "label",       "label": "Label du menu",       "default": "Catégorie" },
+        { "type": "url",      "id": "url",         "label": "URL du lien" },
+        { "type": "checkbox", "id": "wide",        "label": "Mega menu large (4 colonnes)", "default": false },
+        { "type": "text",     "id": "col1_heading","label": "Colonne 1 – titre" },
+        { "type": "link_list","id": "col1_menu",   "label": "Colonne 1 – menu" },
+        { "type": "text",     "id": "col2_heading","label": "Colonne 2 – titre" },
+        { "type": "link_list","id": "col2_menu",   "label": "Colonne 2 – menu" },
+        { "type": "text",     "id": "col3_heading","label": "Colonne 3 – titre" },
+        { "type": "link_list","id": "col3_menu",   "label": "Colonne 3 – menu" },
+        { "type": "image_picker", "id": "img1",    "label": "Image 1" },
+        { "type": "text",    "id": "img1_label",   "label": "Image 1 – légende" },
+        { "type": "url",     "id": "img1_url",     "label": "Image 1 – lien" },
+        { "type": "image_picker", "id": "img2",    "label": "Image 2" },
+        { "type": "text",    "id": "img2_label",   "label": "Image 2 – légende" },
+        { "type": "url",     "id": "img2_url",     "label": "Image 2 – lien" },
+        { "type": "image_picker", "id": "img3",    "label": "Image 3" },
+        { "type": "text",    "id": "img3_label",   "label": "Image 3 – légende" },
+        { "type": "url",     "id": "img3_url",     "label": "Image 3 – lien" }
+      ]
+    }
+  ],
+  "max_blocks": 10
+}
+{% endschema %}

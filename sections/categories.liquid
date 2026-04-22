@@ -1,0 +1,58 @@
+{% comment %} ── CATEGORIES — photo card grid ── {% endcomment %}
+
+<section class="categories">
+  <div class="container">
+    <div class="cat-grid">
+      {%- for block in section.blocks -%}
+        <a href="{{ block.settings.url }}" class="cat-card {% if block.settings.is_morocco %}cat-card-morocco{% endif %}" {{ block.shopify_attributes }}>
+          <div class="cat-card-img" style="background: {{ block.settings.bg_gradient }}">
+            {%- if block.settings.image != blank -%}
+              <img src="{{ block.settings.image | image_url: width: 300 }}" alt="{{ block.settings.label }}" loading="lazy" />
+            {%- endif -%}
+            <div class="cat-card-icon">{{ block.settings.emoji }}</div>
+          </div>
+          <div class="cat-card-label">
+            <strong>{{ block.settings.label }}</strong>
+            {%- if block.settings.sublabel != blank -%}
+              <span>{{ block.settings.sublabel }}</span>
+            {%- endif -%}
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Catégories",
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Catégorie",
+      "settings": [
+        { "type": "text",         "id": "label",       "label": "Nom",           "default": "Couches" },
+        { "type": "text",         "id": "sublabel",    "label": "Sous-titre",    "default": "Pampers, Huggies, Molfix…" },
+        { "type": "url",          "id": "url",         "label": "Lien" },
+        { "type": "text",         "id": "emoji",       "label": "Emoji icône",   "default": "🍼" },
+        { "type": "text",         "id": "bg_gradient", "label": "Couleur fond CSS", "default": "linear-gradient(135deg,#e8f4f8 0%,#b8dde8 100%)" },
+        { "type": "image_picker", "id": "image",       "label": "Photo (optionnelle)" },
+        { "type": "checkbox",     "id": "is_morocco",  "label": "Style Maroc (fond rouge/vert)", "default": false }
+      ]
+    }
+  ],
+  "settings": [],
+  "presets": [{
+    "name": "Catégories",
+    "blocks": [
+      { "type": "category", "settings": { "label": "Couches",           "sublabel": "Pampers, Huggies, Molfix…",   "emoji": "🍼", "bg_gradient": "linear-gradient(135deg,#e8f4f8 0%,#b8dde8 100%)" } },
+      { "type": "category", "settings": { "label": "Vêtements",         "sublabel": "Bodies, pyjamas, ensembles…", "emoji": "👶", "bg_gradient": "linear-gradient(135deg,#fce8f4 0%,#f4b8de 100%)" } },
+      { "type": "category", "settings": { "label": "Alimentation",      "sublabel": "Biberons, laits, petits pots…","emoji": "🍶", "bg_gradient": "linear-gradient(135deg,#fff8e8 0%,#f4e0b8 100%)" } },
+      { "type": "category", "settings": { "label": "Soins & Hygiène",   "sublabel": "Crèmes, lingettes…",          "emoji": "🧴", "bg_gradient": "linear-gradient(135deg,#e8f8f0 0%,#b8e8d0 100%)" } },
+      { "type": "category", "settings": { "label": "Jouets & Éveil",    "sublabel": "Hochets, tapis d'éveil…",     "emoji": "🧸", "bg_gradient": "linear-gradient(135deg,#f8f0e8 0%,#e8d0b8 100%)" } },
+      { "type": "category", "settings": { "label": "Made in Morocco",   "sublabel": "Produits artisanaux locaux",  "emoji": "🇲🇦", "bg_gradient": "linear-gradient(135deg,#c8232c 0%,#006233 100%)", "is_morocco": true } }
+    ]
+  }]
+}
+{% endschema %}

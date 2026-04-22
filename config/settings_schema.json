@@ -1,0 +1,97 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Nanou's House",
+    "theme_version": "1.0.0",
+    "theme_author": "Nanou's House",
+    "theme_documentation_url": "",
+    "theme_support_url": ""
+  },
+  {
+    "name": "Couleurs",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Couleur principale (teal)",
+        "default": "#1a9490"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Couleur accent (bleu)",
+        "default": "#2d9ccd"
+      },
+      {
+        "type": "color",
+        "id": "color_promo",
+        "label": "Couleur promo (rouge)",
+        "default": "#e53935"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Couleur du texte",
+        "default": "#1a1a2e"
+      },
+      {
+        "type": "color",
+        "id": "color_bg",
+        "label": "Couleur de fond",
+        "default": "#ffffff"
+      }
+    ]
+  },
+  {
+    "name": "Typographie",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "Police principale",
+        "default": "inter_n4"
+      }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Réseaux sociaux",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "URL Facebook"
+      },
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "URL Instagram"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok",
+        "label": "URL TikTok"
+      }
+    ]
+  },
+  {
+    "name": "WhatsApp",
+    "settings": [
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "Numéro WhatsApp (ex: +212600000000)",
+        "info": "Laissez vide pour désactiver le bouton flottant WhatsApp."
+      }
+    ]
+  }
+]

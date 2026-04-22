@@ -1,0 +1,139 @@
+{% comment %} ── FOOTER SECTION ── {% endcomment %}
+
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <div class="footer-logo">
+          {%- if section.settings.footer_logo != blank -%}
+            <img src="{{ section.settings.footer_logo | image_url: width: 120 }}" alt="{{ shop.name }}" width="120" height="40" />
+          {%- else -%}
+            <span class="logo-icon">🏠</span>
+            <div>
+              <strong>{{ shop.name | upcase }}</strong>
+              <small>DAR ANYA</small>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>{{ section.settings.col1_heading }}</h4>
+        <ul>
+          {%- for link in linklists[section.settings.col1_menu].links -%}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {%- else -%}
+            {%- for collection in collections limit: 5 -%}
+              <li><a href="{{ collection.url }}">{{ collection.title }}</a></li>
+            {%- endfor -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>{{ section.settings.col2_heading }}</h4>
+        <ul>
+          {%- for link in linklists[section.settings.col2_menu].links -%}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {%- else -%}
+            <li><a href="/pages/about">À propos</a></li>
+            <li><a href="/pages/contact">Contact</a></li>
+            <li><a href="/policies/refund-policy">Retours</a></li>
+            <li><a href="/policies/privacy-policy">Confidentialité</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      <div class="footer-col footer-newsletter">
+        <h4>{{ section.settings.newsletter_heading }}</h4>
+        <p>{{ section.settings.newsletter_text }}</p>
+        {%- form 'customer', id: 'footer-newsletter-form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter" />
+          <div class="newsletter-form">
+            <input
+              type="email"
+              name="contact[email]"
+              placeholder="{{ section.settings.newsletter_placeholder }}"
+              required
+              aria-label="Adresse email"
+            />
+            <button type="submit" aria-label="S'abonner">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </button>
+          </div>
+          {%- if form.posted_successfully? -%}
+            <p class="newsletter-success">Merci de vous être abonné !</p>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <span>{{ section.settings.footer_bottom_left }}</span>
+      <span>© {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "footer_logo",
+      "label": "Logo footer"
+    },
+    {
+      "type": "text",
+      "id": "col1_heading",
+      "label": "Colonne 1 – titre",
+      "default": "Catégories"
+    },
+    {
+      "type": "link_list",
+      "id": "col1_menu",
+      "label": "Colonne 1 – menu"
+    },
+    {
+      "type": "text",
+      "id": "col2_heading",
+      "label": "Colonne 2 – titre",
+      "default": "Informations"
+    },
+    {
+      "type": "link_list",
+      "id": "col2_menu",
+      "label": "Colonne 2 – menu"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter – titre",
+      "default": "Restez informé"
+    },
+    {
+      "type": "textarea",
+      "id": "newsletter_text",
+      "label": "Newsletter – texte",
+      "default": "Inscrivez-vous pour recevoir nos meilleures offres et nouveautés."
+    },
+    {
+      "type": "text",
+      "id": "newsletter_placeholder",
+      "label": "Newsletter – placeholder",
+      "default": "Votre adresse email..."
+    },
+    {
+      "type": "text",
+      "id": "footer_bottom_left",
+      "label": "Bas de page – texte gauche",
+      "default": "Livraison partout au Maroc | Paiement à la livraison"
+    }
+  ]
+}
+{% endschema %}

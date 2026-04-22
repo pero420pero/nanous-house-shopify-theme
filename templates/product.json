@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "main-product": {
+      "type": "main-product",
+      "settings": {
+        "show_quantity": false
+      }
+    },
+    "related-products": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Vous aimerez aussi",
+        "view_all_label": "Voir tout",
+        "products_to_show": 4
+      }
+    }
+  },
+  "order": ["main-product", "related-products"]
+}

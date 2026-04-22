@@ -1,0 +1,81 @@
+{% comment %} ── ANNOUNCEMENT BAR with countdown ── {% endcomment %}
+
+<div class="announcement-bar">
+  {%- if section.settings.emoji != blank -%}
+    <span class="announce-emoji">{{ section.settings.emoji }}</span>
+  {%- endif -%}
+  <span>{{ section.settings.text }}</span>
+  {%- if section.settings.show_countdown -%}
+    <div class="countdown" id="announcement-countdown" data-end="{{ section.settings.countdown_end }}">
+      <div class="cd-block"><span id="cd-hrs">--</span><small>HRS</small></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-block"><span id="cd-mins">--</span><small>MINS</small></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-block"><span id="cd-secs">--</span><small>SECS</small></div>
+    </div>
+  {%- endif -%}
+  {%- if section.settings.link_label != blank and section.settings.link_url != blank -%}
+    <a href="{{ section.settings.link_url }}" class="announce-link">{{ section.settings.link_label }} →</a>
+  {%- endif -%}
+</div>
+
+<script>
+(function() {
+  const el = document.getElementById('announcement-countdown');
+  if (!el) return;
+  const end = new Date(el.dataset.end).getTime() || (Date.now() + 3687000);
+  function pad(n) { return String(n).padStart(2,'0'); }
+  function tick() {
+    const diff = Math.max(0, end - Date.now());
+    document.getElementById('cd-hrs').textContent  = pad(Math.floor(diff / 3600000));
+    document.getElementById('cd-mins').textContent = pad(Math.floor((diff % 3600000) / 60000));
+    document.getElementById('cd-secs').textContent = pad(Math.floor((diff % 60000) / 1000));
+    if (diff > 0) setTimeout(tick, 1000);
+  }
+  tick();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Barre d'annonce",
+  "settings": [
+    {
+      "type": "text",
+      "id": "emoji",
+      "label": "Emoji",
+      "default": "🌸"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Texte de l'annonce",
+      "default": "SOLDES DE PRINTEMPS – Les offres se terminent dans :"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_countdown",
+      "label": "Afficher le compte à rebours",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "countdown_end",
+      "label": "Date de fin (ISO 8601)",
+      "info": "Ex : 2025-06-01T00:00:00",
+      "default": "2025-06-01T00:00:00"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Texte du lien",
+      "default": "Voir les offres"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "URL du lien"
+    }
+  ]
+}
+{% endschema %}

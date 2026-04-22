@@ -1,0 +1,180 @@
+{% comment %} ── MAIN COLLECTION PAGE SECTION ── {% endcomment %}
+
+{%- assign current_collection = collection -%}
+
+<div class="collection-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="{{ routes.root_url }}">Accueil</a><span>/</span>
+      <span>{{ current_collection.title }}</span>
+    </div>
+    <h1>{{ current_collection.title }}</h1>
+    {%- if current_collection.description != blank -%}
+      <p>{{ current_collection.description }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+<div class="container">
+  <div class="collection-layout">
+
+    <!-- FILTER SIDEBAR -->
+    <aside class="filter-sidebar">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+        <h3>Filtres</h3>
+        <button class="filter-clear" onclick="clearFilters()">Tout effacer</button>
+      </div>
+
+      {%- if section.settings.show_availability -%}
+      <div class="filter-group">
+        <div class="filter-group-header">
+          Disponibilité
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="filter-options" style="display:flex">
+          <label class="filter-option">
+            <input type="checkbox" name="filter.p.available" value="true" onchange="applyFilter()" />
+            <span>En stock</span>
+          </label>
+        </div>
+      </div>
+      {%- endif -%}
+
+      {%- for filter in current_collection.filters -%}
+        <div class="filter-group">
+          <div class="filter-group-header">
+            {{ filter.label }}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="filter-options" style="display:flex">
+            {%- case filter.type -%}
+              {%- when 'boolean' or 'list' -%}
+                {%- for filter_value in filter.values -%}
+                  <label class="filter-option">
+                    <input
+                      type="checkbox"
+                      name="{{ filter_value.param_name }}"
+                      value="{{ filter_value.value }}"
+                      {%- if filter_value.active %} checked{%- endif %}
+                      onchange="applyFilter()"
+                    />
+                    <span>{{ filter_value.label }}</span>
+                    <span class="filter-count">({{ filter_value.count }})</span>
+                  </label>
+                {%- endfor -%}
+              {%- when 'price_range' -%}
+                <div style="width:100%">
+                  <input type="range" min="0" max="{{ filter.range_max | money_without_currency | remove: ',' }}"
+                    value="{{ filter.max_value.value | default: filter.range_max | money_without_currency | remove: ',' }}"
+                    id="price-range" oninput="updatePriceDisplay(this)" />
+                  <div class="filter-price-range">
+                    <span>0 DH</span>
+                    <span id="price-display" style="font-weight:700">jusqu'à {{ filter.max_value.value | default: filter.range_max | money }}</span>
+                  </div>
+                </div>
+            {%- endcase -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </aside>
+
+    <!-- COLLECTION MAIN -->
+    <main class="collection-main">
+      <div class="collection-toolbar">
+        <span class="collection-count">{{ current_collection.products_count }} produits</span>
+        <div class="collection-sort">
+          <label for="sort">Trier par :</label>
+          <select id="sort" onchange="sortCollection(this.value)">
+            <option value="manual" {%- if current_collection.sort_by == 'manual' %} selected{%- endif %}>En vedette</option>
+            <option value="best-selling" {%- if current_collection.sort_by == 'best-selling' %} selected{%- endif %}>Meilleures ventes</option>
+            <option value="price-ascending" {%- if current_collection.sort_by == 'price-ascending' %} selected{%- endif %}>Prix croissant</option>
+            <option value="price-descending" {%- if current_collection.sort_by == 'price-descending' %} selected{%- endif %}>Prix décroissant</option>
+            <option value="created-descending" {%- if current_collection.sort_by == 'created-descending' %} selected{%- endif %}>Nouveautés</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="collection-grid">
+        {%- for product in current_collection.products -%}
+          {%- render 'product-card', product: product -%}
+        {%- else -%}
+          <p>Aucun produit trouvé.</p>
+        {%- endfor -%}
+      </div>
+
+      {%- if paginate.pages > 1 -%}
+        <div class="collection-pagination">
+          {%- if paginate.previous -%}
+            <a href="{{ paginate.previous.url }}" class="page-btn">‹</a>
+          {%- endif -%}
+          {%- for part in paginate.parts -%}
+            {%- if part.is_link -%}
+              <a href="{{ part.url }}" class="page-btn">{{ part.title }}</a>
+            {%- else -%}
+              <span class="page-btn active">{{ part.title }}</span>
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if paginate.next -%}
+            <a href="{{ paginate.next.url }}" class="page-btn">›</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </main>
+
+  </div>
+</div>
+
+<script>
+function applyFilter() {
+  const params = new URLSearchParams(window.location.search);
+  document.querySelectorAll('.filter-options input[type=checkbox]').forEach(cb => {
+    if (cb.checked) params.set(cb.name, cb.value);
+    else params.delete(cb.name);
+  });
+  window.location.search = params.toString();
+}
+
+function sortCollection(val) {
+  const url = new URL(window.location.href);
+  url.searchParams.set('sort_by', val);
+  window.location = url.toString();
+}
+
+function clearFilters() {
+  window.location = window.location.pathname;
+}
+
+function updatePriceDisplay(el) {
+  document.getElementById('price-display').textContent = `jusqu'à ${el.value} DH`;
+}
+
+// Open all filter groups
+document.querySelectorAll('.filter-group-header').forEach(h => {
+  h.classList.add('open');
+  const opts = h.nextElementSibling;
+  if (opts) opts.style.display = 'flex';
+});
+</script>
+
+{% schema %}
+{
+  "name": "Collection principale",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_availability",
+      "label": "Afficher filtre Disponibilité",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "label": "Produits par page",
+      "default": 24
+    }
+  ]
+}
+{% endschema %}

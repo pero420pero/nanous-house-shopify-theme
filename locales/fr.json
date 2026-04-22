@@ -1,0 +1,21 @@
+{
+  "general": {
+    "search": "Rechercher",
+    "close": "Fermer",
+    "cart": "Panier",
+    "account": "Mon compte",
+    "wishlist": "Favoris"
+  },
+  "products": {
+    "add_to_cart": "Ajouter au panier",
+    "sold_out": "Épuisé",
+    "unavailable": "Indisponible",
+    "on_sale": "Promo"
+  },
+  "cart": {
+    "title": "Votre panier",
+    "empty": "Votre panier est vide",
+    "checkout": "Commander",
+    "continue_shopping": "Continuer mes achats"
+  }
+}

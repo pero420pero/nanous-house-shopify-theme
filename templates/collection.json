@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main-collection": {
+      "type": "main-collection",
+      "settings": {
+        "show_availability": true,
+        "products_per_page": 24
+      }
+    }
+  },
+  "order": ["main-collection"]
+}

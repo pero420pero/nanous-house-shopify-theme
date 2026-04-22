@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carte cadeau – {{ shop.name }}</title>
+  {{ content_for_header }}
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+</head>
+<body>
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f8fafc">
+    <div style="background:white;border-radius:20px;padding:48px 40px;max-width:480px;width:100%;text-align:center;box-shadow:0 4px 32px rgba(0,0,0,.08)">
+      <div style="font-size:3rem;margin-bottom:16px">🎁</div>
+      <h1 style="font-size:1.5rem;font-weight:800;margin:0 0 8px">Carte Cadeau Nanou's House</h1>
+      <p style="color:#6b7280;margin:0 0 32px">Offrez le meilleur pour bébé</p>
+
+      <div style="background:linear-gradient(135deg,#0f3d4a,#1a9490);border-radius:16px;padding:32px;color:white;margin-bottom:32px">
+        <p style="font-size:.8rem;opacity:.8;margin:0 0 8px;text-transform:uppercase;letter-spacing:.05em">Valeur</p>
+        <p style="font-size:2.5rem;font-weight:800;margin:0 0 16px">{{ gift_card.initial_value | money }}</p>
+        <p style="font-size:.75rem;opacity:.7;margin:0 0 16px;font-family:monospace;letter-spacing:.15em">{{ gift_card.code | format_code }}</p>
+        {%- if gift_card.enabled == false or gift_card.expired -%}
+          <span style="background:rgba(255,255,255,.2);padding:4px 12px;border-radius:20px;font-size:.75rem">Expirée</span>
+        {%- endif -%}
+      </div>
+
+      <div style="background:#f8fafc;border-radius:12px;padding:16px;margin-bottom:24px;font-size:.85rem">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <span style="color:#6b7280">Solde restant</span>
+          <span style="font-weight:700">{{ gift_card.balance | money }}</span>
+        </div>
+        {%- if gift_card.expires_on -%}
+          <div style="display:flex;justify-content:space-between">
+            <span style="color:#6b7280">Expire le</span>
+            <span>{{ gift_card.expires_on | date: "%d/%m/%Y" }}</span>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <a href="{{ shop.url }}" class="btn btn-teal" style="display:inline-block;padding:14px 32px;text-decoration:none">
+        Utiliser ma carte cadeau →
+      </a>
+    </div>
+  </div>
+</body>
+</html>
